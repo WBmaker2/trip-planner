@@ -31,3 +31,4 @@
   - axe 접근성 자동 검사(홈·입력·후보·일정·모달·설정·인쇄·고대비), GitHub Actions CI, Lighthouse CI 설정을 추가했습니다.
   - 단위 테스트 265개(16개 파일)와 장소 데이터 검증·프로덕션 빌드를 통과했고, 실제 브라우저에서 새 기능과 인쇄 PDF(표준 2장·요약 1장·비교표 1장)를 확인했습니다.
   - GitHub 공개 저장소(`WBmaker2/trip-planner`)를 만들고 GitHub Pages에 자동 배포되도록 설정했습니다. 배포 주소는 https://wbmaker2.github.io/trip-planner/ 이며, `main` 브랜치에 올리면 검증·테스트·빌드 후 자동으로 배포됩니다.
+  - 키보드 단축키 목록이 길어져도 키보드로 스크롤할 수 있도록 접근성을 보완했습니다. GitHub Actions의 데이터 검증·단위 테스트·Playwright E2E(axe 접근성 포함)·Lighthouse CI가 모두 통과하는 것을 확인했습니다.

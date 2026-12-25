@@ -203,7 +203,8 @@ reservationRequired?: boolean;
   - 인쇄 PDF: 표준 2장, 1장 요약본 1장(2일 일정 포함), 비교표·루브릭 1장(계획 5개)
   - 320px 폭에서 홈·일정·설정 가로 넘침 없음
   - axe WCAG 2.1 AA 자동 검사: 홈·입력·후보·일정·단축키/교체 모달·설정·표준/요약/비교 인쇄에서 위반 0건
-- 사람이 이어서 할 일: 실제 전국 장소 팩 수집·2인 검수, VoiceOver/NVDA 수동 점검, GitHub Actions·Lighthouse CI 첫 실행 확인, Playwright E2E 러너 실행(브라우저 설치 필요).
+- GitHub Actions CI 확인: 데이터 검증·단위 테스트·빌드, Playwright E2E(axe 접근성 포함), Lighthouse CI 모두 통과. `main` 브랜치 푸시 시 GitHub Pages 자동 배포(https://wbmaker2.github.io/trip-planner/).
+- 사람이 이어서 할 일: 실제 전국 장소 팩 수집·2인 검수, VoiceOver/NVDA 수동 점검.
 
 ## 10. 다음 확장 후보 (v1.2+)
 
