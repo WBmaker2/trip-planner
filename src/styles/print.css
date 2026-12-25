@@ -1,0 +1,1246 @@
+/* ==========================================================================
+   인쇄 계획서 화면 미리보기 + A4 인쇄 규칙
+   - 화면에서는 종이 느낌의 시트로 보여 주고, 인쇄 시에는 UI를 모두 숨긴다.
+   - 흑백 인쇄에서도 표·경고 라벨·체크 표시·서명란이 읽히도록 배경색에 의존하지 않는다.
+   ========================================================================== */
+
+.print-page {
+  max-width: 1020px;
+}
+
+.print-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.print-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.print-hint {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.print-screen-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.print-screen-note .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.print-blocked {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  max-width: 780px;
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--warn-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.print-blocked-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.print-blocked h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.print-blocked p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* 화면 미리보기: 밝은 종이 시트. 다크 테마에서도 종이 색과 대비를 유지한다. */
+.print-sheet {
+  --ink: #1f2a21;
+  --ink-soft: #344034;
+  --muted: #4b5347;
+  --line: #d8ccb7;
+  --line-strong: #b7a98f;
+  --surface: #f2ebdd;
+  --surface-raised: #f6f0e5;
+  --surface-2: #e6dcc9;
+  --terracotta: #9f441f;
+  --terracotta-strong: #7c3114;
+  --warn-bg: #f4e3bf;
+  --warn-border: #c5933e;
+  --warn-text: #57380a;
+  --ok-bg: #dbe7d5;
+  --ok-text: #25533d;
+  --day-1-bg: #b4532a;
+  --day-2-bg: #3f6b57;
+  --day-3-bg: #7a5c22;
+  --day-ink: #fff8ec;
+
+  padding: 38px 42px 34px;
+  border-radius: 8px;
+  border: 1px solid #d6c9b2;
+  background: #fbf8f1;
+  color: #1f2a21;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 26px 60px -32px rgba(0, 0, 0, 0.5);
+  font-size: 0.9rem;
+  line-height: 1.52;
+}
+
+.print-sheet .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.print-head {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #1f2a21;
+}
+
+.print-head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 9px;
+}
+
+.print-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.print-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #b7a98f;
+  background: #fff;
+  color: #1f2a21;
+  font-size: 0.71rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.print-badge--sample {
+  background: #f4e3bf;
+  border-color: #c5933e;
+  color: #57380a;
+}
+
+.print-head h1 {
+  margin: 0 0 2px;
+  color: #1f2a21;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.print-h1-sub {
+  margin-left: 4px;
+  color: #4b5347;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.print-subtitle {
+  margin: 0 0 10px;
+  color: #344034;
+  font-weight: 700;
+}
+
+.print-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 14px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.print-meta > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.print-meta .print-meta-wide {
+  grid-column: 1 / -1;
+}
+
+.print-meta dt {
+  flex-shrink: 0;
+  color: #4b5347;
+  font-weight: 800;
+}
+
+.print-meta dd {
+  margin: 0;
+  color: #1f2a21;
+  overflow-wrap: anywhere;
+}
+
+.print-section {
+  margin-top: 15px;
+}
+
+.print-section-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 7px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #1f2a21;
+  color: #1f2a21;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+.print-section-badge,
+.print-section-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #b7a98f;
+  background: #fff;
+  color: #344034;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.print-day {
+  margin-bottom: 10px;
+}
+
+.print-day-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: #1f2a21;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.print-day-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #1f2a21;
+  color: #fbf8f1;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.print-day-title > span:last-child {
+  color: #344034;
+  font-weight: 600;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+
+.print-table th,
+.print-table td {
+  padding: 5px 7px;
+  border: 1px solid #c9bca5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.print-table thead th {
+  background: #eee7da;
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.print-day-table th:nth-child(1),
+.print-day-table td:nth-child(1) {
+  width: 10%;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.print-day-table th:nth-child(2) {
+  width: 41%;
+}
+
+.print-day-table th:nth-child(3),
+.print-day-table td:nth-child(3) {
+  width: 10%;
+  white-space: nowrap;
+}
+
+.print-day-table th:nth-child(4),
+.print-day-table td:nth-child(4) {
+  width: 21%;
+}
+
+.print-day-table th:nth-child(5),
+.print-day-table td:nth-child(5) {
+  width: 18%;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.print-day-table td strong {
+  font-weight: 800;
+}
+
+.print-cell-sub {
+  display: block;
+  margin-top: 1px;
+  color: #344034;
+  font-size: 0.71rem;
+  font-weight: 500;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.print-cell-note {
+  display: block;
+  margin-top: 1px;
+  color: #57380a;
+  font-size: 0.69rem;
+}
+
+.print-muted {
+  color: #5d6355;
+}
+
+.print-meal-row td {
+  background: #f5f0e6;
+}
+
+.print-total-row th,
+.print-total-row td {
+  background: #eee7da;
+  font-weight: 800;
+}
+
+.print-cost-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.print-cost-table th {
+  width: 58%;
+  font-weight: 600;
+}
+
+.print-cost-table td {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.print-cost-table thead th {
+  width: auto;
+}
+
+.print-cost-table .print-cell-sub {
+  display: inline;
+  margin-left: 4px;
+}
+
+.print-cost-side {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.print-cost-big {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid #c9bca5;
+  background: #f5f0e6;
+  font-size: 0.82rem;
+}
+
+.print-cost-big strong {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+
+.print-budget-line {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.print-budget-line.is-over {
+  color: #6f1c12;
+}
+
+.print-fine {
+  margin: 0;
+  color: #344034;
+  font-size: 0.71rem;
+  line-height: 1.5;
+}
+
+.print-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 15px;
+  align-items: start;
+}
+
+.print-warning-list {
+  margin: 0;
+  padding-left: 17px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.print-ok {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.print-checklist {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.print-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.77rem;
+  line-height: 1.45;
+}
+
+.print-check {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1.4px solid #1f2a21;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.print-checklist li.is-checked .print-check::after {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  top: -1px;
+  width: 5px;
+  height: 9px;
+  border: solid #1f2a21;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.print-source-list,
+.print-disclaimers {
+  margin: 0 0 6px;
+  padding-left: 17px;
+  display: grid;
+  gap: 3px;
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.print-disclaimer-text {
+  margin: 6px 0 0;
+  padding: 6px 9px;
+  border-left: 3px solid #1f2a21;
+  background: #f5f0e6;
+  font-size: 0.73rem;
+  line-height: 1.55;
+}
+
+.print-sign {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed #8f8777;
+}
+
+.print-sign p {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.83rem;
+  font-weight: 800;
+}
+
+.print-line {
+  display: inline-block;
+  width: 150px;
+  height: 20px;
+  border-bottom: 1.5px solid #1f2a21;
+}
+
+.print-line--short {
+  width: 90px;
+}
+
+.print-foot {
+  margin: 11px 0 0;
+  color: #5d6355;
+  font-size: 0.69rem;
+  text-align: right;
+}
+
+/* ── 1장 요약본 (v1.1) ─────────────────────────────────────────────────── */
+
+.print-sheet--summary {
+  padding: 28px 34px 26px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.print-sheet--summary .print-head {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+.print-sheet--summary .print-head h1 {
+  font-size: 1.55rem;
+}
+
+.print-sheet--summary .print-subtitle {
+  margin-bottom: 6px;
+}
+
+.print-sheet--summary .print-meta {
+  font-size: 0.74rem;
+  gap: 3px 12px;
+}
+
+.print-sheet--summary .print-section {
+  margin-top: 10px;
+}
+
+.print-sheet--summary .print-section-title {
+  font-size: 1rem;
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+}
+
+.print-sheet--summary .print-day {
+  margin-bottom: 6px;
+}
+
+.print-sheet--summary .print-day-title {
+  font-size: 0.78rem;
+  margin-bottom: 3px;
+}
+
+.print-sheet--summary .print-table {
+  font-size: 0.73rem;
+}
+
+.print-sheet--summary .print-table th,
+.print-sheet--summary .print-table td {
+  padding: 3px 6px;
+}
+
+.print-sheet--summary .print-cell-sub {
+  font-size: 0.66rem;
+}
+
+.summary-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.summary-cost-item {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid #c9bca5;
+  background: #f5f0e6;
+  font-size: 0.7rem;
+}
+
+.summary-cost-item span {
+  color: #4b5347;
+  font-weight: 700;
+}
+
+.summary-cost-item strong {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-cost-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 14px;
+  margin-bottom: 6px;
+}
+
+.summary-total-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.summary-total-line strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.print-sheet--summary .print-checklist li {
+  font-size: 0.7rem;
+}
+
+.print-sheet--summary .print-sign {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+/* ── 모둠 비교표·평가 루브릭 (v1.1) ───────────────────────────────────── */
+
+.print-sheet--compare .print-head h1 {
+  font-size: 1.7rem;
+}
+
+.compare-table th:nth-child(1),
+.compare-table td:nth-child(1) {
+  width: 3%;
+  text-align: center;
+}
+
+.compare-table th:nth-child(2),
+.compare-table td:nth-child(2) {
+  width: 14%;
+}
+
+.compare-table th:nth-child(3),
+.compare-table td:nth-child(3) {
+  width: 18%;
+}
+
+.compare-table th:nth-child(4),
+.compare-table td:nth-child(4) {
+  width: 11%;
+}
+
+.compare-table th:nth-child(5),
+.compare-table td:nth-child(5) {
+  width: 10%;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-table th:nth-child(6),
+.compare-table td:nth-child(6) {
+  width: 15%;
+}
+
+.compare-table th:nth-child(7),
+.compare-table td:nth-child(7) {
+  width: 6%;
+  white-space: nowrap;
+}
+
+.compare-table th:nth-child(8),
+.compare-table td:nth-child(8) {
+  width: 17%;
+}
+
+.compare-table td {
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.print-memo-cell {
+  min-height: 42px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 18px, #d8ccb7 18px, #d8ccb7 19px);
+}
+
+.rubric-table th:first-child {
+  width: 11%;
+  white-space: nowrap;
+}
+
+.rubric-table th,
+.rubric-table td {
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.rubric-table tbody th {
+  font-weight: 800;
+}
+
+.print-memo-lines {
+  display: grid;
+  gap: 19px;
+  margin: 8px 0 10px;
+}
+
+.print-memo-lines span {
+  display: block;
+  height: 1px;
+  border-bottom: 1px solid #8f8777;
+}
+
+.print-sheet--compare .print-sign {
+  margin-top: 14px;
+}
+
+/* ── A4 인쇄 ─────────────────────────────────────────────────────────── */
+
+@page {
+  size: A4;
+  margin: 11mm 11mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+  }
+
+  body:has(dialog[open]) {
+    overflow: visible !important;
+  }
+
+  .no-print,
+  .app-header,
+  .app-footer,
+  .toast-region,
+  .skip-link,
+  .icon-sprite-host,
+  .print-toolbar,
+  .print-screen-note,
+  .print-blocked,
+  dialog.modal:not(.role-cards-dialog) {
+    display: none !important;
+  }
+
+  #app {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .app-main {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .page.print-page {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    font-size: 9.4pt;
+    line-height: 1.42;
+  }
+
+  .print-sheet .print-head {
+    border-bottom-color: #000;
+  }
+
+  .print-sheet .print-head h1 {
+    color: #000;
+    font-size: 20pt;
+  }
+
+  .print-sheet .print-badge,
+  .print-sheet .print-section-badge,
+  .print-sheet .print-section-count {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #000 !important;
+  }
+
+  .print-sheet .print-day-tag {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000;
+  }
+
+  .print-sheet .print-meta dt,
+  .print-sheet .print-subtitle,
+  .print-sheet .print-day-title > span:last-child,
+  .print-sheet .print-cell-sub,
+  .print-sheet .print-fine,
+  .print-sheet .print-h1-sub,
+  .print-sheet .print-foot {
+    color: #000 !important;
+  }
+
+  .print-sheet .print-section-title {
+    border-bottom-color: #000;
+    color: #000;
+    font-size: 12pt;
+  }
+
+  .print-sheet .print-table {
+    font-size: 8.4pt;
+  }
+
+  .print-sheet .print-table th,
+  .print-sheet .print-table td {
+    border-color: #555 !important;
+    padding: 3.5px 5px;
+  }
+
+  .print-sheet .print-table thead th,
+  .print-sheet .print-meal-row td,
+  .print-sheet .print-total-row th,
+  .print-sheet .print-total-row td,
+  .print-sheet .print-cost-big,
+  .print-sheet .print-disclaimer-text {
+    background: #fff !important;
+  }
+
+  .print-sheet .print-table thead th,
+  .print-sheet .print-total-row th,
+  .print-sheet .print-total-row td {
+    border-top: 1.2px solid #000;
+    border-bottom: 1.2px solid #000;
+  }
+
+  .print-sheet .print-cell-note {
+    color: #000 !important;
+    font-weight: 600;
+  }
+
+  .print-sheet .print-day,
+  .print-sheet .print-section,
+  .print-sheet .print-two-col,
+  .print-sheet .print-cost-grid,
+  .print-sheet .print-sources {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet .print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet .print-source-list,
+  .print-sheet .print-disclaimers,
+  .print-sheet .print-warning-list {
+    font-size: 7.8pt;
+  }
+
+  .print-sheet .print-checklist li {
+    font-size: 8pt;
+  }
+
+  .print-sheet a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  .print-sheet .print-line {
+    border-bottom-color: #000;
+  }
+
+  /* 역할 카드 4장: 앱 화면을 숨기고 카드만 A4 한 장씩 출력한다. */
+  body.print-role-cards #app,
+  body.print-role-cards .toast-region,
+  body.print-role-cards .skip-link,
+  body.print-role-cards .icon-sprite-host,
+  body.print-role-cards dialog.modal:not(.role-cards-dialog) {
+    display: none !important;
+  }
+
+  body.print-role-cards dialog.role-cards-dialog {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.print-role-cards dialog.role-cards-dialog::backdrop {
+    display: none !important;
+  }
+
+  body.print-role-cards .role-cards-toolbar {
+    display: none !important;
+  }
+
+  body.print-role-cards .role-cards-sheet {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.print-role-cards .role-card {
+    display: flex !important;
+    height: 256mm;
+    min-height: 0;
+    padding: 8mm 6mm;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  body.print-role-cards .role-card:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  body.print-role-cards .role-card-top,
+  body.print-role-cards .role-card-foot {
+    border-color: #000 !important;
+    color: #000 !important;
+  }
+
+  body.print-role-cards .role-card-icon {
+    width: 28mm;
+    height: 28mm;
+    margin: 10mm 0 7mm;
+    border: 1.6px solid #000;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.print-role-cards .role-card-icon .icon {
+    width: 15mm;
+    height: 15mm;
+  }
+
+  body.print-role-cards .role-card-kicker {
+    color: #000 !important;
+    font-size: 10pt;
+  }
+
+  body.print-role-cards .role-card h3 {
+    color: #000 !important;
+    font-size: 36pt;
+  }
+
+  body.print-role-cards .role-card-mission {
+    margin-bottom: 10mm;
+    color: #000 !important;
+    font-size: 15pt;
+  }
+
+  body.print-role-cards .role-card h4 {
+    color: #000 !important;
+    font-size: 10pt;
+  }
+
+  body.print-role-cards .role-duties {
+    gap: 5mm;
+    margin-bottom: 14mm;
+    color: #000 !important;
+    font-size: 13pt;
+  }
+
+  body.print-role-cards .role-card-lines p {
+    color: #000 !important;
+    font-size: 12pt;
+  }
+
+  body.print-role-cards .role-blank {
+    border-bottom-color: #000 !important;
+  }
+
+  body.print-role-cards .role-card-foot {
+    font-size: 9.5pt;
+  }
+}
+
+/* ── v1.1 인쇄 템플릿: 1장 요약본·비교표 ─────────────────────────────── */
+
+@media print {
+  .print-sheet--summary {
+    padding: 0 !important;
+    font-size: 8.2pt;
+    line-height: 1.34;
+  }
+
+  .print-sheet--summary .print-head {
+    margin-bottom: 5pt;
+    padding-bottom: 5pt;
+  }
+
+  .print-sheet--summary .print-head h1 {
+    font-size: 15pt;
+  }
+
+  .print-sheet--summary .print-head-top {
+    margin-bottom: 3pt;
+  }
+
+  .print-sheet--summary .print-subtitle {
+    margin-bottom: 3pt;
+    font-size: 8.4pt;
+  }
+
+  .print-sheet--summary .print-meta {
+    font-size: 7.2pt;
+    gap: 2pt 8pt;
+  }
+
+  .print-sheet--summary .print-section {
+    margin-top: 5.5pt;
+  }
+
+  .print-sheet--summary .print-section-title {
+    margin-bottom: 2.5pt;
+    padding-bottom: 2pt;
+    font-size: 9.6pt;
+  }
+
+  .print-sheet--summary .print-day {
+    margin-bottom: 3.5pt;
+  }
+
+  .print-sheet--summary .print-day-title {
+    margin-bottom: 2pt;
+    font-size: 7.5pt;
+  }
+
+  .print-sheet--summary .print-table {
+    font-size: 7.4pt;
+  }
+
+  .print-sheet--summary .print-table th,
+  .print-sheet--summary .print-table td {
+    padding: 2px 4px !important;
+  }
+
+  .print-sheet--summary .print-table thead th,
+  .print-sheet--summary .print-meal-row td {
+    background: #fff !important;
+  }
+
+  .print-sheet--summary .print-cell-sub {
+    font-size: 6.4pt;
+  }
+
+  .print-sheet--summary .summary-cost-grid {
+    gap: 3pt;
+    margin-bottom: 3.5pt;
+  }
+
+  .print-sheet--summary .summary-cost-item {
+    padding: 3pt 5pt;
+    background: #fff !important;
+    font-size: 6.9pt;
+  }
+
+  .print-sheet--summary .summary-cost-item span {
+    color: #000 !important;
+  }
+
+  .print-sheet--summary .summary-cost-item strong {
+    font-size: 7.8pt;
+  }
+
+  .print-sheet--summary .summary-cost-totals {
+    gap: 3pt 10pt;
+    margin-bottom: 3pt;
+  }
+
+  .print-sheet--summary .summary-total-line {
+    font-size: 7.6pt;
+  }
+
+  .print-sheet--summary .summary-total-line strong {
+    font-size: 10pt;
+  }
+
+  .print-sheet--summary .print-two-col {
+    gap: 8pt;
+  }
+
+  .print-sheet--summary .print-fine {
+    font-size: 6.5pt;
+    line-height: 1.4;
+  }
+
+  .print-sheet--summary .print-warning-list {
+    font-size: 6.9pt;
+    line-height: 1.38;
+    gap: 2pt;
+  }
+
+  .print-sheet--summary .print-checklist li {
+    font-size: 6.7pt;
+    line-height: 1.34;
+  }
+
+  .print-sheet--summary .print-check {
+    width: 9px;
+    height: 9px;
+    margin-top: 1.5px;
+  }
+
+  .print-sheet--summary .print-sign {
+    margin-top: 4pt;
+    padding-top: 3pt;
+    gap: 6pt 18pt;
+  }
+
+  .print-sheet--summary .print-sign p {
+    font-size: 7.6pt;
+  }
+
+  .print-sheet--summary .print-line {
+    width: 120px;
+    height: 15px;
+  }
+
+  .print-sheet--summary .print-line--short {
+    width: 76px;
+  }
+
+  .print-sheet--summary .print-foot {
+    margin-top: 3pt;
+    font-size: 6.4pt;
+  }
+
+  .print-sheet--compare .print-head h1 {
+    font-size: 17pt;
+  }
+
+  .print-sheet--compare .print-section {
+    margin-top: 9pt;
+  }
+
+  .print-sheet--compare .compare-table {
+    font-size: 7pt;
+  }
+
+  .print-sheet--compare .compare-table th,
+  .print-sheet--compare .compare-table td {
+    padding: 3px 4px !important;
+  }
+
+  .print-sheet--compare .compare-table thead th,
+  .print-sheet--compare .rubric-table thead th {
+    background: #fff !important;
+  }
+
+  .print-sheet--compare .compare-table .print-cell-sub {
+    font-size: 6.2pt;
+  }
+
+  .print-sheet--compare .print-memo-cell {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 15px, #999 15px, #999 16px);
+    min-height: 34px;
+  }
+
+  .print-sheet--compare .rubric-table {
+    font-size: 6.9pt;
+  }
+
+  .print-sheet--compare .rubric-table th,
+  .print-sheet--compare .rubric-table td {
+    padding: 2.5px 4px !important;
+  }
+
+  .print-sheet--compare .print-memo-lines {
+    gap: 14px;
+    margin: 4pt 0 5pt;
+  }
+
+  .print-sheet--compare .print-sign {
+    margin-top: 8pt;
+    padding-top: 5pt;
+  }
+}

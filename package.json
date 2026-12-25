@@ -1,0 +1,33 @@
+{
+  "name": "trip-planner",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "description": "학생 모둠이 직접 짜는 여행 일정 플래너 (오프라인 우선 PWA)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "validate:places": "node scripts/validate-places.mjs",
+    "check": "npm run validate:places && npm test && npm run build",
+    "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
+    "lhci": "npx --yes @lhci/cli@0.15.1 autorun"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.0.0",
+    "axe-core": "^4.14.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
