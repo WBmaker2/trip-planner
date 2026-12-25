@@ -36,7 +36,7 @@ export function openShortcutsDialog(): void {
         <button type="button" class="icon-btn" data-close aria-label="단축키 도움말 닫기">${icon('x')}</button>
       </header>
       <p class="modal-sub">입력 칸이나 글을 쓰는 중에는 단축키가 동작하지 않아요. 버튼과 메뉴는 키보드 Tab·Enter로 모두 사용할 수 있어요.</p>
-      <dl class="shortcut-list">
+      <dl class="shortcut-list" tabindex="0" aria-label="키보드 단축키 목록">
         ${KEYBOARD_SHORTCUTS.map(
           (item) => `
             <div class="shortcut-row">

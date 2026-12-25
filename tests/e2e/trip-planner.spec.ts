@@ -186,7 +186,7 @@ test.describe('지도', () => {
     );
     await loadExamplePlan(page);
     await page.locator('.plan-toolbar [data-action="toggle-map"]').click();
-    await expect(page.locator('.map-canvas .leaflet-container')).toBeVisible();
+    await expect(page.locator('.map-canvas.leaflet-container')).toBeVisible();
     await expect(page.locator('.trip-marker')).toHaveCount(3);
     await expect(page.locator('.trip-marker').first()).toHaveText('1');
     await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
