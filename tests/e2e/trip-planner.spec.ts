@@ -186,7 +186,7 @@ test.describe('지도', () => {
     );
     await loadExamplePlan(page);
     await page.locator('.plan-toolbar [data-action="toggle-map"]').click();
-    await expect(page.locator('.map-canvas .leaflet-pane')).toBeVisible();
+    await expect(page.locator('.map-canvas .leaflet-container')).toBeVisible();
     await expect(page.locator('.trip-marker')).toHaveCount(3);
     await expect(page.locator('.trip-marker').first()).toHaveText('1');
     await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
@@ -285,7 +285,7 @@ test.describe('AI 일정 조정', () => {
     await expect(dialog).toHaveCount(0);
     await expect(page.locator('.stop-row:not(.meal-row) h3')).toHaveText([
       '예시 공원 산책길 (서울)',
-      '예시 과학관 (서울)',
+      '예시 전통시장 (서울)',
       '예시 역사관 (서울)',
     ]);
     await expect(page.locator('.plan-ai-note')).toHaveCount(0);
@@ -342,7 +342,7 @@ test.describe('AI 일정 조정', () => {
     await expect(dialog).toHaveCount(0);
     await expect(page.locator('.stop-row:not(.meal-row) h3')).toHaveText([
       '예시 공원 산책길 (서울)',
-      '예시 과학관 (서울)',
+      '예시 전통시장 (서울)',
       '예시 역사관 (서울)',
     ]);
     await expect(page.locator('.cost-total-row td')).toHaveText('19,250원');
@@ -714,6 +714,7 @@ test.describe('v1.1 개선 기능', () => {
 
     await page.locator('a.brand').click();
     await expect(page).toHaveURL(/#\/home$/);
+    await expect(page.locator('#hero-title')).toContainText('우리 모둠만의 하루를');
     await page.keyboard.press('n');
     await expect(page).toHaveURL(/#\/input$/);
   });

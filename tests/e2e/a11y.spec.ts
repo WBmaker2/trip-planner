@@ -3,6 +3,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 
+// 모달이 열릴 때의 짧은 페이드 인 애니메이션 중에는 색 대비가 일시적으로 낮게 계산될 수 있어
+// 접근성 검사는 모션 줄이기 설정으로 애니메이션을 즉시 끝낸 뒤 측정한다.
+test.use({ reducedMotion: 'reduce' });
+
 async function expectNoAxeViolations(page: Page, label: string): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const summary = results.violations.map((v) => ({
